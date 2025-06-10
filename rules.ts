@@ -64,7 +64,7 @@ const rules: KarabinerRules[] = [
         },
         to: [
           {
-            key_code: "grave_accent_and_tilde"
+            key_code: "grave_accent_and_tilde",
           },
         ],
       },
@@ -88,7 +88,7 @@ const rules: KarabinerRules[] = [
       b: app("Obsidian"),
       c: app("Cursor"),
       d: app("Todoist"),
-      e: app("WezTerm"),
+      e: app("Zed"),
       f: app("Finder"),
       g: app("Google Chrome"),
       i: app("iMessage"),
@@ -98,7 +98,7 @@ const rules: KarabinerRules[] = [
       s: app("Slack"),
       t: app("TablePlus"),
       v: app("Visual Studio Code"),
-      w: app("Windsurf"),
+      w: app("WezTerm"),
       z: app("zoom.us"),
     },
 
