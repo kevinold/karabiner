@@ -44,6 +44,52 @@ yarn run watch
 
 watches the TypeScript files and rebuilds whenever they change.
 
+## Keyboard modes (RSI-friendly, no mouse drag)
+
+Two latched modes plus a screenshot sublayer, all in `rules.ts`. Hyper = hold Caps Lock.
+
+**Mouse mode — Hyper+M** (tap again or physical **Esc** to exit; Caps Lock tap does *not* exit)
+
+| Key | Action |
+|---|---|
+| `h` `j` `k` `l` | move pointer (hold for repeat) |
+| hold `f` / `g` | slow / fast movement |
+| `v` | latch left button down (drag start — nothing held) |
+| `b` | release button (drag end); if the drag was started from Hyper+P, also exits mouse mode |
+| `space` | click |
+| `u` / `n` | scroll up / down |
+
+**Select mode — Hyper+X** (vim-visual; extends from wherever the caret is)
+
+| Key | Action |
+|---|---|
+| `h` `l` / `j` `k` | extend by char / line |
+| `w` / `b` | extend by word |
+| `0` / `$` | extend to line start / end |
+| `g` / `G` | extend to document start / end |
+| `y` | copy and exit |
+| `Esc` | exit |
+
+Place the caret first: F7 caret browsing in Chrome, a mouse-mode click, or normal navigation.
+
+**Screenshots — Hyper+P then…** (all to clipboard via Shottr)
+
+| Key | Action |
+|---|---|
+| `a` | area picker + mouse mode: `v` · hjkl · `b` · ⌘V |
+| `w` | active window, no click |
+| `r` | repeat last area |
+| `t` | OCR: area picker + mouse mode, text lands on clipboard |
+
+Setup (one time):
+
+1. `brew install cliclick` — drives the latched drag (`/opt/homebrew/bin/cliclick`).
+2. System Settings → Privacy & Security → **Accessibility** *and* **Screen & System Audio Recording**: enable `karabiner_console_user_server`.
+3. Install [Shottr](https://shottr.cc); its area picker accepts the keyboard drag (the native ⌘⇧4 crosshair does not).
+4. Optional: ⌘⇧5 → Options → Save to → Clipboard, so plain ⌘⇧4/⌘⇧3 also skip Finder. Shortcat (⌘⇧Space) for keyboard clicking. Native selection: ⇧/⌥⇧/⌘⇧ + arrows.
+
+Tuning: `SPEEDS` in `rules.ts` (mouse_key magnitude and cliclick px per step). Tests: `npm test`.
+
 ## License
 
 Copyright (c) 2022 Maximilian Stoiber, licensed under the [MIT license](./LICENSE.md).

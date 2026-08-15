@@ -10,14 +10,14 @@ Personal Karabiner-Elements config (fork of mxstbr/karabiner) written as a TypeS
 
 ```
 yarn install        # one-time
-yarn build          # tsm rules.ts -> writes karabiner.json
-yarn watch          # nodemon: rebuild on any .ts change
+npm run build       # tsm rules.ts -> writes karabiner.json
+npm run watch       # nodemon: rebuild on any .ts change
+npm test            # build, then tsm rules.test.ts (asserts on generated karabiner.json)
 ```
 
-No tests, no lint. Prettier config exists (`.prettierrc`), run `npx prettier --write '*.ts'` if formatting.
+`yarn` is not installed on this machine; use `npm run`. No lint. Prettier config exists (`.prettierrc`), run `npx prettier --write '*.ts'` if formatting.
 
-Deploy: README expects `~/.config/karabiner` to be a symlink to this repo. On this machine it is currently a plain directory (not a symlink) — check before assuming a build is live. Reload Karabiner after changing config:
-`launchctl kickstart -k gui/$(id -u)/org.pqrs.karabiner.karabiner_console_user_server`
+Deploy: README expects `~/.config/karabiner` to be a symlink to this repo. On this machine it is a plain directory — deploy with `cp karabiner.json ~/.config/karabiner/karabiner.json`; Karabiner reloads on file change (the README's `launchctl kickstart` service name doesn't exist on Karabiner 16).
 
 ## Architecture
 
@@ -26,9 +26,11 @@ Deploy: README expects `~/.config/karabiner` to be a symlink to this repo. On th
   - `createHyperSubLayers({...})` builds all sublayers at once. Must be a single call: every sublayer's toggle manipulator gets `variable_if == 0` conditions for *all other* sublayer variables (`hyper_sublayer_<key>`), so only one sublayer can be active at a time. Adding a sublayer anywhere else breaks this exclusivity.
   - Top-level entry that has a `to` field = direct Hyper+key command; entry that's an object of keys = sublayer (Hyper+key, then second key).
   - Helpers returning `LayerCommand`: `app(name)` (opens `name.app`), `open(...urls)` (`open <arg>`), `rectangle(action)` (Rectangle.app URL scheme), `shell` tagged template (one shell command per line).
+  - `createModes({...})` builds latched modes (Hyper+key toggles a variable, Esc exits, modes are mutually exclusive, `onExit` runs on every exit path). Mode rules must be spread *after* `createHyperSubLayers` in `rules` — Karabiner is first-match, so sublayer manipulators must precede bare mode keys (`rules.test.ts` asserts this).
 - `rules.ts` — the actual config:
   1. Hyper key rule: Caps Lock sets variable `hyper=1` while held (Escape if tapped). Also disables Cmd+Tab and Cmd+` to force Hyper usage.
-  2. `createHyperSubLayers` with sublayers: `b` browse URLs, `o` open apps, `w` window (Rectangle), `s` system, `v` move (vim hjkl arrows), `c` music, `r` Raycast. Left-hand letters chosen deliberately so hjkl stay on right hand.
+  2. `createHyperSubLayers` with sublayers: `b` browse URLs, `o` open apps, `w` window (Rectangle), `s` system, `v` move (vim hjkl arrows), `c` music, `p` screenshots (Shottr URL scheme), `r` Raycast. Left-hand letters chosen deliberately so hjkl stay on right hand.
+  2b. `createModes`: `mouse_mode` (Hyper+M; hjkl `mouse_key`, latched drag via `/opt/homebrew/bin/cliclick dd/dm/du`, needs Accessibility for `karabiner_console_user_server`) and `select_mode` (Hyper+X; Shift+arrow chords). See README "Keyboard modes".
   3. Trailing app-specific rules (Minecraft one is upstream leftover with mxstbr's path).
   4. `fs.writeFileSync("karabiner.json", ...)` — single "Default" profile.
 
