@@ -469,6 +469,8 @@ fs.writeFileSync(
       profiles: [
         {
           name: "Default",
+          // Karabiner writes this itself on first launch; keep it so deploys don't re-prompt.
+          virtual_hid_keyboard: { keyboard_type_v2: "ansi" },
           complex_modifications: {
             rules,
           },
