@@ -2298,6 +2298,1012 @@
             ]
           },
           {
+            "description": "Mode \"mouse_mode\" (Hyper + m)",
+            "manipulators": [
+              {
+                "description": "mouse_mode off",
+                "type": "basic",
+                "from": {
+                  "key_code": "m",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "hyper",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  }
+                ],
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "mouse_mode",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "mode_indicator",
+                      "text": ""
+                    }
+                  },
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick du:."
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_drag",
+                      "value": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "description": "mouse_mode on",
+                "type": "basic",
+                "from": {
+                  "key_code": "m",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "hyper",
+                    "value": 1
+                  }
+                ],
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "mouse_mode",
+                      "value": 1
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "mode_indicator",
+                      "text": "MOUSE — hjkl move · f slow · g fast · v latch drag · b release · space click · u/n scroll · Esc exit"
+                    }
+                  }
+                ]
+              },
+              {
+                "description": "mouse_mode exit",
+                "type": "basic",
+                "from": {
+                  "key_code": "escape"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  }
+                ],
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "mouse_mode",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "mode_indicator",
+                      "text": ""
+                    }
+                  },
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick du:."
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_drag",
+                      "value": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "mouse_key": {
+                      "x": -1536
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "h"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:-24,+0"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "h"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "mouse_key": {
+                      "x": -384
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "h"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:-4,+0"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "h"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "mouse_key": {
+                      "x": -3840
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "h"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 2
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:-96,+0"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "h"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 2
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "mouse_key": {
+                      "y": 1536
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "j"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,+24"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "j"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "mouse_key": {
+                      "y": 384
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "j"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,+4"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "j"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "mouse_key": {
+                      "y": 3840
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "j"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 2
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,+96"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "j"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 2
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "mouse_key": {
+                      "y": -1536
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "k"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,-24"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "k"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "mouse_key": {
+                      "y": -384
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "k"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,-4"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "k"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "mouse_key": {
+                      "y": -3840
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "k"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 2
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,-96"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "k"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 2
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "mouse_key": {
+                      "x": 1536
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "l"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+24,+0"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "l"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "mouse_key": {
+                      "x": 384
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "l"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+4,+0"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "l"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "mouse_key": {
+                      "x": 3840
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "l"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 2
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+96,+0"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "l"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_speed",
+                    "value": 2
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "mouse_speed",
+                      "value": 1
+                    }
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "set_variable": {
+                      "name": "mouse_speed",
+                      "value": 0
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "f"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "mouse_speed",
+                      "value": 2
+                    }
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "set_variable": {
+                      "name": "mouse_speed",
+                      "value": 0
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "g"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "description": "Latch left button (drag start)",
+                "to": [
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick dd:."
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_drag",
+                      "value": 1
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "mode_indicator",
+                      "text": "MOUSE · DRAGGING — hjkl move · b release"
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "v"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "description": "Release left button (drag end)",
+                "to": [
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick du:."
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_drag",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "mode_indicator",
+                      "text": "MOUSE — hjkl move · f slow · g fast · v latch drag · b release · space click · u/n scroll · Esc exit"
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "b"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "pointing_button": "button1"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "spacebar"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "mouse_key": {
+                      "vertical_wheel": -32
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "u"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "mouse_key": {
+                      "vertical_wheel": 32
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "n"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "description": "Change Backspace to Spacebar when Minecraft is focused",
             "manipulators": [
               {

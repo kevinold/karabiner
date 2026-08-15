@@ -1,6 +1,65 @@
 import fs from "fs";
-import { KarabinerRules } from "./types";
-import { createHyperSubLayers, app, open, rectangle } from "./utils";
+import { KarabinerRules, To } from "./types";
+import {
+  createHyperSubLayers,
+  createModes,
+  app,
+  open,
+  rectangle,
+} from "./utils";
+
+// ---- Mouse mode (Hyper+M): keyboard pointer control, zero-hold drag via cliclick ----
+const CLICLICK = "/opt/homebrew/bin/cliclick"; // Karabiner's shell has a minimal PATH
+const cli = (cmd: string): To => ({ shell_command: `${CLICLICK} ${cmd}` });
+const varIf = (name: string, value: number) => ({
+  type: "variable_if" as const,
+  name,
+  value,
+});
+// speed 0 = normal, 1 = slow (hold f), 2 = fast (hold g). Tune to taste (plan Q3).
+const SPEEDS = [
+  { speed: 0, mouse: 1536, px: 24 },
+  { speed: 1, mouse: 384, px: 4 },
+  { speed: 2, mouse: 3840, px: 96 },
+];
+const DIRS: Record<"h" | "j" | "k" | "l", [number, number]> = {
+  h: [-1, 0],
+  j: [0, 1],
+  k: [0, -1],
+  l: [1, 0],
+};
+// Free movement = Karabiner mouse_key; while a drag is latched = cliclick drag-move,
+// so button state and motion come from one event source.
+const move = (key: keyof typeof DIRS) =>
+  SPEEDS.flatMap(({ speed, mouse, px }) => {
+    const [dx, dy] = DIRS[key];
+    const sign = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
+    return [
+      {
+        conditions: [varIf("mouse_speed", speed), varIf("mouse_drag", 0)],
+        to: [
+          {
+            mouse_key: {
+              x: dx * mouse || undefined,
+              y: dy * mouse || undefined,
+            },
+          },
+        ],
+      },
+      {
+        conditions: [varIf("mouse_speed", speed), varIf("mouse_drag", 1)],
+        to: [cli(`dm:${sign(dx * px)},${sign(dy * px)}`)],
+      },
+    ];
+  });
+const holdVar = (name: string, value: number) => ({
+  to: [{ set_variable: { name, value } }],
+  to_after_key_up: [{ set_variable: { name, value: 0 } }],
+});
+const releaseDrag: To[] = [
+  cli("du:."),
+  { set_variable: { name: "mouse_drag", value: 0 } },
+];
 
 const rules: KarabinerRules[] = [
   // Define the Hyper key itself
@@ -326,6 +385,52 @@ const rules: KarabinerRules[] = [
       2: open(
         "raycast://extensions/VladCuciureanu/toothpick/connect-favorite-device-2"
       ),
+    },
+  }),
+  ...createModes({
+    mouse_mode: {
+      key: "m",
+      indicator:
+        "MOUSE — hjkl move · f slow · g fast · v latch drag · b release · space click · u/n scroll · Esc exit",
+      onExit: releaseDrag,
+      keys: {
+        h: move("h"),
+        j: move("j"),
+        k: move("k"),
+        l: move("l"),
+        f: holdVar("mouse_speed", 1),
+        g: holdVar("mouse_speed", 2),
+        v: {
+          description: "Latch left button (drag start)",
+          conditions: [varIf("mouse_drag", 0)],
+          to: [
+            cli("dd:."),
+            { set_variable: { name: "mouse_drag", value: 1 } },
+            {
+              set_notification_message: {
+                id: "mode_indicator",
+                text: "MOUSE · DRAGGING — hjkl move · b release",
+              },
+            },
+          ],
+        },
+        b: {
+          description: "Release left button (drag end)",
+          conditions: [varIf("mouse_drag", 1)],
+          to: [
+            ...releaseDrag,
+            {
+              set_notification_message: {
+                id: "mode_indicator",
+                text: "MOUSE — hjkl move · f slow · g fast · v latch drag · b release · space click · u/n scroll · Esc exit",
+              },
+            },
+          ],
+        },
+        spacebar: { to: [{ pointing_button: "button1" }] },
+        u: { to: [{ mouse_key: { vertical_wheel: -32 } }] },
+        n: { to: [{ mouse_key: { vertical_wheel: 32 } }] },
+      },
     },
   }),
   {
