@@ -56,7 +56,12 @@ assert.equal(select.manipulators!.length, 3);
 // ---------- generated karabiner.json ----------
 const json = JSON.parse(fs.readFileSync("karabiner.json", "utf8"));
 const rules: any[] = json.profiles[0].complex_modifications.rules;
-const flat: any[] = rules.flatMap((r) => r.manipulators);
+const flat: any[] = rules.flatMap((r) =>
+  r.manipulators.map((m: any) => ({
+    ...m,
+    _mode: /^Mode "/.test(r.description),
+  }))
+);
 const byDesc = (d: string) => rules.find((r) => r.description === d);
 
 // existing sublayers unchanged (descriptions + manipulator counts snapshot)
@@ -76,10 +81,7 @@ for (const [d, n] of snapshot)
 
 // precedence (R20/AE5/AE6): every hyper/sublayer manipulator on a mode key
 // appears before any mode manipulator for that key
-const modeVars = ["mouse_mode", "select_mode"];
-const isMode = (m: any) =>
-  m.conditions?.some((c: any) => modeVars.includes(c.name)) ||
-  m.to?.some((t: any) => modeVars.includes(t.set_variable?.name));
+const isMode = (m: any) => m._mode;
 const modeKeys = new Set(flat.filter(isMode).map((m) => m.from.key_code));
 for (const key of modeKeys) {
   const idx = flat
@@ -179,5 +181,18 @@ assert.equal(sets(y, "select_mode"), 0);
 const bCapture = mk("b").find((m: any) => cond(m, "mouse_capture") === 1);
 assert.equal(sets(bCapture, "mouse_mode"), 0);
 assert.equal(sets(bCapture, "mouse_capture"), 0);
+
+// ---------- screenshot sublayer (U5) ----------
+const pRule = byDesc('Hyper Key sublayer "p"');
+assert.ok(pRule, "p sublayer present");
+const pk = (k: string) =>
+  pRule.manipulators.find((m: any) => m.from.key_code === k);
+assert.match(pk("a").to[0].shell_command, /shottr:\/\/grab\/area\?then=copy/);
+assert.equal(sets(pk("a"), "mouse_capture"), 1);
+assert.equal(sets(pk("a"), "mouse_mode"), 1);
+assert.match(pk("w").to[0].shell_command, /shottr:\/\/grab\/window\?then=copy/);
+assert.match(pk("r").to[0].shell_command, /shottr:\/\/grab\/repeat\?then=copy/);
+assert.match(pk("t").to[0].shell_command, /shottr:\/\/ocr/);
+assert.equal(sets(pk("t"), "mouse_mode"), 1);
 
 console.log("rules.test.ts: ok");

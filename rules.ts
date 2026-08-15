@@ -386,6 +386,30 @@ const rules: KarabinerRules[] = [
       },
     },
 
+    // p = "Picture" (screenshots → clipboard via Shottr; region/OCR pickers enter
+    // mouse mode so the drag is v · hjkl · b, and b exits the mode again)
+    p: {
+      a: {
+        description: "Screenshot: area → clipboard (Shottr, then mouse mode)",
+        to: [
+          { shell_command: `open "shottr://grab/area?then=copy"` },
+          { set_variable: { name: "mouse_capture", value: 1 } },
+          ...enterMouseMode,
+        ],
+      },
+      w: open(`"shottr://grab/window?then=copy"`),
+      r: open(`"shottr://grab/repeat?then=copy"`),
+      t: {
+        description:
+          "Screenshot: OCR text → clipboard (Shottr, then mouse mode)",
+        to: [
+          { shell_command: `open "shottr://ocr"` },
+          { set_variable: { name: "mouse_capture", value: 1 } },
+          ...enterMouseMode,
+        ],
+      },
+    },
+
     // r = "Raycast"
     r: {
       c: open("raycast://extensions/thomas/color-picker/pick-color"),
