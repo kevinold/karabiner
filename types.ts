@@ -134,6 +134,10 @@ export interface To {
     name: string;
     value: boolean | number | string;
   };
+  set_notification_message?: {
+    id: string;
+    text: string;
+  };
   mouse_key?: MouseKey;
   pointing_button?: string;
   /**
