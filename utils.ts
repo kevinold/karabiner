@@ -216,7 +216,9 @@ export function app(name: string): LayerCommand {
  * A latched keyboard mode: Hyper + `key` toggles it on/off, Escape exits,
  * turning one mode on turns every other mode off, and while it is on each
  * entry in `keys` fires without Hyper. `onExit` events run on every path out
- * of the mode (toggle-off, Escape, another mode's toggle-on).
+ * of the mode (toggle-off, Escape, another mode's toggle-on). Per-key entries
+ * are emitted before the generic Escape handler, so a mode may override Escape
+ * (e.g. only under an extra condition).
  */
 export interface Mode {
   key: KeyCode;
@@ -287,13 +289,6 @@ export function createModes(modes: {
             indicator(mode.indicator),
           ],
         },
-        {
-          description: `${name} exit`,
-          type: "basic",
-          from: { key_code: "escape" },
-          conditions: [on],
-          to: exit,
-        },
         ...(Object.keys(mode.keys) as KeyCode[]).flatMap((key) =>
           ([] as ModeCommand[])
             .concat(mode.keys[key]!)
@@ -310,6 +305,13 @@ export function createModes(modes: {
               };
             })
         ),
+        {
+          description: `${name} exit`,
+          type: "basic",
+          from: { key_code: "escape" },
+          conditions: [on],
+          to: exit,
+        },
       ],
     };
   });

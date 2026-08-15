@@ -14,47 +14,65 @@ import {
 // ---- Mouse mode (Hyper+M): keyboard pointer control, zero-hold drag via cliclick ----
 const CLICLICK = "/opt/homebrew/bin/cliclick"; // Karabiner's shell has a minimal PATH
 const cli = (cmd: string): To => ({ shell_command: `${CLICLICK} ${cmd}` });
-// speed 0 = normal, 1 = slow (hold f), 2 = fast (hold g). Tune to taste (plan Q3).
-const SPEEDS = [
-  { speed: 0, mouse: 1536, px: 40 },
-  { speed: 1, mouse: 384, px: 5 },
-  { speed: 2, mouse: 3840, px: 200 },
-];
+// Free movement = Karabiner mouse_key (HID, key-repeats natively, f/g multipliers).
+// Latched drag = cliclick drag-moves: the picker only recognises a drag when button
+// state and motion come from the same (CGEvent) source, and Karabiner does not
+// key-repeat shell commands, so key-down starts a loop that key-up stops.
+// ponytail: flag-file loop; iteration cap guards a lost key-up. Tune to taste (plan Q3).
+const MOUSE_STEP = 1536;
+const DRAG_FLAG = "/tmp/karabiner-drag";
 const DIRS: Record<"h" | "j" | "k" | "l", [number, number]> = {
   h: [-1, 0],
   j: [0, 1],
   k: [0, -1],
   l: [1, 0],
 };
-// Free movement = Karabiner mouse_key; while a drag is latched = cliclick drag-move,
-// so button state and motion come from one event source.
-const move = (key: keyof typeof DIRS) =>
-  SPEEDS.flatMap(({ speed, mouse, px }) => {
-    const [dx, dy] = DIRS[key];
-    const sign = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
-    return [
-      {
-        conditions: [varIf("mouse_speed", speed), varIf("mouse_drag", 0)],
-        to: [
-          {
-            mouse_key: {
-              x: dx * mouse || undefined,
-              y: dy * mouse || undefined,
-            },
+// while dragging, f/g are read as variables (mouse_key multipliers don't apply)
+const DRAG_PX = [
+  { conditions: [varIf("mouse_slow", 1)], px: 3 },
+  { conditions: [varIf("mouse_slow", 0), varIf("mouse_fast", 1)], px: 60 },
+  { conditions: [varIf("mouse_slow", 0), varIf("mouse_fast", 0)], px: 15 },
+];
+const sign = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
+const move = (key: keyof typeof DIRS) => {
+  const [dx, dy] = DIRS[key];
+  return [
+    ...DRAG_PX.map(({ conditions, px }) => ({
+      conditions: [varIf("mouse_drag", 1), ...conditions],
+      to: [
+        {
+          shell_command: `touch ${DRAG_FLAG}-${key}; (for i in $(seq 200); do ${CLICLICK} dm:${sign(
+            dx * px
+          )},${sign(
+            dy * px
+          )}; [ -e ${DRAG_FLAG}-${key} ] || break; sleep 0.03; done) &`,
+        },
+      ],
+      to_after_key_up: [{ shell_command: `rm -f ${DRAG_FLAG}-${key}` }],
+    })),
+    {
+      conditions: [varIf("mouse_drag", 0)],
+      to: [
+        {
+          mouse_key: {
+            x: dx * MOUSE_STEP || undefined,
+            y: dy * MOUSE_STEP || undefined,
           },
-        ],
-      },
-      {
-        conditions: [varIf("mouse_speed", speed), varIf("mouse_drag", 1)],
-        to: [cli(`dm:${sign(dx * px)},${sign(dy * px)}`)],
-      },
-    ];
-  });
-const holdVar = (name: string, value: number) => ({
-  to: [setVar(name, value)],
+        },
+      ],
+    },
+  ];
+};
+// held while moving: f = precision, g = fast; sets both the mouse_key multiplier
+// (free movement) and a variable (drag loop step size)
+const speed = (name: string, speed_multiplier: number) => ({
+  to: [{ mouse_key: { speed_multiplier } }, setVar(name, 1)],
   to_after_key_up: [setVar(name, 0)],
 });
-const releaseDrag: To[] = [cli("du:."), setVar("mouse_drag", 0)];
+const releaseDrag: To[] = [
+  { shell_command: `rm -f ${DRAG_FLAG}-*; ${CLICLICK} du:.` },
+  setVar("mouse_drag", 0),
+];
 const MOUSE_HELP =
   "MOUSE — hjkl move · f slow · g fast · v latch drag · b release · space click · u/n scroll · Esc exit";
 // Hyper+P A sets mouse_capture=1 and enters mouse mode; releasing the drag then
@@ -422,8 +440,14 @@ const rules: KarabinerRules[] = [
         j: move("j"),
         k: move("k"),
         l: move("l"),
-        f: holdVar("mouse_speed", 1),
-        g: holdVar("mouse_speed", 2),
+        f: speed("mouse_slow", 0.25),
+        g: speed("mouse_fast", 2.5),
+        // Esc during a Hyper+P capture: cancel the picker too (generic Esc only exits the mode)
+        escape: {
+          description: "Cancel capture and exit mouse mode",
+          conditions: [varIf("mouse_capture", 1)],
+          to: [...releaseDrag, ...exitMouseMode, { key_code: "escape" }],
+        },
         v: {
           description: "Latch left button (drag start)",
           conditions: [varIf("mouse_drag", 0)],

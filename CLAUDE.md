@@ -30,10 +30,10 @@ Deploy: README expects `~/.config/karabiner` to be a symlink to this repo. On th
 - `rules.ts` — the actual config:
   1. Hyper key rule: Caps Lock sets variable `hyper=1` while held (Escape if tapped). Also disables Cmd+Tab and Cmd+` to force Hyper usage.
   2. `createHyperSubLayers` with sublayers: `b` browse URLs, `o` open apps, `w` window (Rectangle), `s` system, `v` move (vim hjkl arrows), `c` music, `p` screenshots (Shottr URL scheme), `r` Raycast. Left-hand letters chosen deliberately so hjkl stay on right hand.
-  2b. `createModes`: `mouse_mode` (Hyper+M; hjkl `mouse_key`, latched drag via `/opt/homebrew/bin/cliclick dd/dm/du`, needs Accessibility for `karabiner_console_user_server`) and `select_mode` (Hyper+X; Shift+arrow chords). See README "Keyboard modes".
+  2b. `createModes`: `mouse_mode` (Hyper+M; hjkl `mouse_key`, latched drag via `/opt/homebrew/bin/cliclick dd/dm/du`, needs Accessibility + Screen Recording for `karabiner_console_user_server`) and `select_mode` (Hyper+X; ⇧/⌥⇧/⌘⇧+arrow chords). See README "Keyboard modes".
   3. Trailing app-specific rules (Minecraft one is upstream leftover with mxstbr's path).
   4. `fs.writeFileSync("karabiner.json", ...)` — single "Default" profile.
 
-Adding a shortcut = add one line inside the right sublayer object in `rules.ts`, then `yarn build`.
+Adding a shortcut = add one line inside the right sublayer object in `rules.ts`, then `npm run build`.
 
 `automatic_backups/` and `node_modules/` are gitignored; `assets/complex_modifications/` is Karabiner's own imported-rules dir.

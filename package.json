@@ -12,7 +12,7 @@
   },
   "scripts": {
     "build": "tsm rules.ts",
-    "watch": "nodemon --exec yarn build -e ts",
+    "watch": "nodemon --exec \"npm run build\" -e ts",
     "test": "npm run -s build && tsm rules.test.ts"
   }
 }

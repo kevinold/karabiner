@@ -2604,7 +2604,7 @@
                     }
                   },
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick du:."
+                    "shell_command": "rm -f /tmp/karabiner-drag-*; /opt/homebrew/bin/cliclick du:."
                   },
                   {
                     "set_variable": {
@@ -2660,45 +2660,111 @@
                 ]
               },
               {
-                "description": "mouse_mode exit",
+                "to": [
+                  {
+                    "shell_command": "touch /tmp/karabiner-drag-h; (for i in $(seq 200); do /opt/homebrew/bin/cliclick dm:-3,+0; [ -e /tmp/karabiner-drag-h ] || break; sleep 0.03; done) &"
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "rm -f /tmp/karabiner-drag-h"
+                  }
+                ],
                 "type": "basic",
                 "from": {
-                  "key_code": "escape"
+                  "key_code": "h"
                 },
                 "conditions": [
                   {
                     "type": "variable_if",
                     "name": "mouse_mode",
                     "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_slow",
+                    "value": 1
                   }
-                ],
+                ]
+              },
+              {
                 "to": [
                   {
-                    "set_variable": {
-                      "name": "mouse_mode",
-                      "value": 0
-                    }
+                    "shell_command": "touch /tmp/karabiner-drag-h; (for i in $(seq 200); do /opt/homebrew/bin/cliclick dm:-60,+0; [ -e /tmp/karabiner-drag-h ] || break; sleep 0.03; done) &"
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "rm -f /tmp/karabiner-drag-h"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "h"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
                   },
                   {
-                    "set_notification_message": {
-                      "id": "mode_indicator",
-                      "text": ""
-                    }
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
                   },
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick du:."
+                    "type": "variable_if",
+                    "name": "mouse_slow",
+                    "value": 0
                   },
                   {
-                    "set_variable": {
-                      "name": "mouse_drag",
-                      "value": 0
-                    }
+                    "type": "variable_if",
+                    "name": "mouse_fast",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "touch /tmp/karabiner-drag-h; (for i in $(seq 200); do /opt/homebrew/bin/cliclick dm:-15,+0; [ -e /tmp/karabiner-drag-h ] || break; sleep 0.03; done) &"
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "rm -f /tmp/karabiner-drag-h"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "h"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
                   },
                   {
-                    "set_variable": {
-                      "name": "mouse_capture",
-                      "value": 0
-                    }
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_slow",
+                    "value": 0
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_fast",
+                    "value": 0
                   }
                 ]
               },
@@ -2722,11 +2788,6 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
                     "name": "mouse_drag",
                     "value": 0
                   }
@@ -2735,12 +2796,17 @@
               {
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:-40,+0"
+                    "shell_command": "touch /tmp/karabiner-drag-j; (for i in $(seq 200); do /opt/homebrew/bin/cliclick dm:+0,+3; [ -e /tmp/karabiner-drag-j ] || break; sleep 0.03; done) &"
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "rm -f /tmp/karabiner-drag-j"
                   }
                 ],
                 "type": "basic",
                 "from": {
-                  "key_code": "h"
+                  "key_code": "j"
                 },
                 "conditions": [
                   {
@@ -2750,12 +2816,50 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_speed",
+                    "name": "mouse_drag",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_slow",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "touch /tmp/karabiner-drag-j; (for i in $(seq 200); do /opt/homebrew/bin/cliclick dm:+0,+60; [ -e /tmp/karabiner-drag-j ] || break; sleep 0.03; done) &"
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "rm -f /tmp/karabiner-drag-j"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "j"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_slow",
                     "value": 0
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_drag",
+                    "name": "mouse_fast",
                     "value": 1
                   }
                 ]
@@ -2763,14 +2867,17 @@
               {
                 "to": [
                   {
-                    "mouse_key": {
-                      "x": -384
-                    }
+                    "shell_command": "touch /tmp/karabiner-drag-j; (for i in $(seq 200); do /opt/homebrew/bin/cliclick dm:+0,+15; [ -e /tmp/karabiner-drag-j ] || break; sleep 0.03; done) &"
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "rm -f /tmp/karabiner-drag-j"
                   }
                 ],
                 "type": "basic",
                 "from": {
-                  "key_code": "h"
+                  "key_code": "j"
                 },
                 "conditions": [
                   {
@@ -2780,99 +2887,18 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_speed",
+                    "name": "mouse_drag",
                     "value": 1
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_drag",
+                    "name": "mouse_slow",
                     "value": 0
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:-5,+0"
-                  }
-                ],
-                "type": "basic",
-                "from": {
-                  "key_code": "h"
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_mode",
-                    "value": 1
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_drag",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "mouse_key": {
-                      "x": -3840
-                    }
-                  }
-                ],
-                "type": "basic",
-                "from": {
-                  "key_code": "h"
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_mode",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 2
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_drag",
+                    "name": "mouse_fast",
                     "value": 0
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:-200,+0"
-                  }
-                ],
-                "type": "basic",
-                "from": {
-                  "key_code": "h"
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_mode",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 2
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_drag",
-                    "value": 1
                   }
                 ]
               },
@@ -2896,11 +2922,6 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
                     "name": "mouse_drag",
                     "value": 0
                   }
@@ -2909,12 +2930,17 @@
               {
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,+40"
+                    "shell_command": "touch /tmp/karabiner-drag-k; (for i in $(seq 200); do /opt/homebrew/bin/cliclick dm:+0,-3; [ -e /tmp/karabiner-drag-k ] || break; sleep 0.03; done) &"
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "rm -f /tmp/karabiner-drag-k"
                   }
                 ],
                 "type": "basic",
                 "from": {
-                  "key_code": "j"
+                  "key_code": "k"
                 },
                 "conditions": [
                   {
@@ -2924,12 +2950,50 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_speed",
+                    "name": "mouse_drag",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_slow",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "touch /tmp/karabiner-drag-k; (for i in $(seq 200); do /opt/homebrew/bin/cliclick dm:+0,-60; [ -e /tmp/karabiner-drag-k ] || break; sleep 0.03; done) &"
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "rm -f /tmp/karabiner-drag-k"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "k"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_slow",
                     "value": 0
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_drag",
+                    "name": "mouse_fast",
                     "value": 1
                   }
                 ]
@@ -2937,14 +3001,17 @@
               {
                 "to": [
                   {
-                    "mouse_key": {
-                      "y": 384
-                    }
+                    "shell_command": "touch /tmp/karabiner-drag-k; (for i in $(seq 200); do /opt/homebrew/bin/cliclick dm:+0,-15; [ -e /tmp/karabiner-drag-k ] || break; sleep 0.03; done) &"
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "rm -f /tmp/karabiner-drag-k"
                   }
                 ],
                 "type": "basic",
                 "from": {
-                  "key_code": "j"
+                  "key_code": "k"
                 },
                 "conditions": [
                   {
@@ -2954,99 +3021,18 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_speed",
+                    "name": "mouse_drag",
                     "value": 1
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_drag",
+                    "name": "mouse_slow",
                     "value": 0
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,+5"
-                  }
-                ],
-                "type": "basic",
-                "from": {
-                  "key_code": "j"
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_mode",
-                    "value": 1
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_drag",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "mouse_key": {
-                      "y": 3840
-                    }
-                  }
-                ],
-                "type": "basic",
-                "from": {
-                  "key_code": "j"
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_mode",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 2
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_drag",
+                    "name": "mouse_fast",
                     "value": 0
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,+200"
-                  }
-                ],
-                "type": "basic",
-                "from": {
-                  "key_code": "j"
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_mode",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 2
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_drag",
-                    "value": 1
                   }
                 ]
               },
@@ -3070,11 +3056,6 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
                     "name": "mouse_drag",
                     "value": 0
                   }
@@ -3083,12 +3064,17 @@
               {
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,-40"
+                    "shell_command": "touch /tmp/karabiner-drag-l; (for i in $(seq 200); do /opt/homebrew/bin/cliclick dm:+3,+0; [ -e /tmp/karabiner-drag-l ] || break; sleep 0.03; done) &"
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "rm -f /tmp/karabiner-drag-l"
                   }
                 ],
                 "type": "basic",
                 "from": {
-                  "key_code": "k"
+                  "key_code": "l"
                 },
                 "conditions": [
                   {
@@ -3098,12 +3084,50 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_speed",
+                    "name": "mouse_drag",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_slow",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "touch /tmp/karabiner-drag-l; (for i in $(seq 200); do /opt/homebrew/bin/cliclick dm:+60,+0; [ -e /tmp/karabiner-drag-l ] || break; sleep 0.03; done) &"
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "rm -f /tmp/karabiner-drag-l"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "l"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_slow",
                     "value": 0
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_drag",
+                    "name": "mouse_fast",
                     "value": 1
                   }
                 ]
@@ -3111,14 +3135,17 @@
               {
                 "to": [
                   {
-                    "mouse_key": {
-                      "y": -384
-                    }
+                    "shell_command": "touch /tmp/karabiner-drag-l; (for i in $(seq 200); do /opt/homebrew/bin/cliclick dm:+15,+0; [ -e /tmp/karabiner-drag-l ] || break; sleep 0.03; done) &"
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "rm -f /tmp/karabiner-drag-l"
                   }
                 ],
                 "type": "basic",
                 "from": {
-                  "key_code": "k"
+                  "key_code": "l"
                 },
                 "conditions": [
                   {
@@ -3128,99 +3155,18 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_speed",
+                    "name": "mouse_drag",
                     "value": 1
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_drag",
+                    "name": "mouse_slow",
                     "value": 0
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,-5"
-                  }
-                ],
-                "type": "basic",
-                "from": {
-                  "key_code": "k"
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_mode",
-                    "value": 1
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_drag",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "mouse_key": {
-                      "y": -3840
-                    }
-                  }
-                ],
-                "type": "basic",
-                "from": {
-                  "key_code": "k"
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_mode",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 2
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_drag",
+                    "name": "mouse_fast",
                     "value": 0
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,-200"
-                  }
-                ],
-                "type": "basic",
-                "from": {
-                  "key_code": "k"
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_mode",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 2
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_drag",
-                    "value": 1
                   }
                 ]
               },
@@ -3244,41 +3190,8 @@
                   },
                   {
                     "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
                     "name": "mouse_drag",
                     "value": 0
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+40,+0"
-                  }
-                ],
-                "type": "basic",
-                "from": {
-                  "key_code": "l"
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_mode",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 0
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_drag",
-                    "value": 1
                   }
                 ]
               },
@@ -3286,123 +3199,12 @@
                 "to": [
                   {
                     "mouse_key": {
-                      "x": 384
+                      "speed_multiplier": 0.25
                     }
-                  }
-                ],
-                "type": "basic",
-                "from": {
-                  "key_code": "l"
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_mode",
-                    "value": 1
                   },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_drag",
-                    "value": 0
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+5,+0"
-                  }
-                ],
-                "type": "basic",
-                "from": {
-                  "key_code": "l"
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_mode",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_drag",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "mouse_key": {
-                      "x": 3840
-                    }
-                  }
-                ],
-                "type": "basic",
-                "from": {
-                  "key_code": "l"
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_mode",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 2
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_drag",
-                    "value": 0
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+200,+0"
-                  }
-                ],
-                "type": "basic",
-                "from": {
-                  "key_code": "l"
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_mode",
-                    "value": 1
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_speed",
-                    "value": 2
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "mouse_drag",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "to": [
                   {
                     "set_variable": {
-                      "name": "mouse_speed",
+                      "name": "mouse_slow",
                       "value": 1
                     }
                   }
@@ -3410,7 +3212,7 @@
                 "to_after_key_up": [
                   {
                     "set_variable": {
-                      "name": "mouse_speed",
+                      "name": "mouse_slow",
                       "value": 0
                     }
                   }
@@ -3430,16 +3232,21 @@
               {
                 "to": [
                   {
+                    "mouse_key": {
+                      "speed_multiplier": 2.5
+                    }
+                  },
+                  {
                     "set_variable": {
-                      "name": "mouse_speed",
-                      "value": 2
+                      "name": "mouse_fast",
+                      "value": 1
                     }
                   }
                 ],
                 "to_after_key_up": [
                   {
                     "set_variable": {
-                      "name": "mouse_speed",
+                      "name": "mouse_fast",
                       "value": 0
                     }
                   }
@@ -3452,6 +3259,57 @@
                   {
                     "type": "variable_if",
                     "name": "mouse_mode",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "description": "Cancel capture and exit mouse mode",
+                "to": [
+                  {
+                    "shell_command": "rm -f /tmp/karabiner-drag-*; /opt/homebrew/bin/cliclick du:."
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_drag",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_mode",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_capture",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "mode_indicator",
+                      "text": ""
+                    }
+                  },
+                  {
+                    "key_code": "escape"
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "escape"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_capture",
                     "value": 1
                   }
                 ]
@@ -3496,7 +3354,7 @@
                 "description": "Release left button and finish capture",
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick du:."
+                    "shell_command": "rm -f /tmp/karabiner-drag-*; /opt/homebrew/bin/cliclick du:."
                   },
                   {
                     "set_variable": {
@@ -3549,7 +3407,7 @@
                 "description": "Release left button (drag end)",
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick du:."
+                    "shell_command": "rm -f /tmp/karabiner-drag-*; /opt/homebrew/bin/cliclick du:."
                   },
                   {
                     "set_variable": {
@@ -3638,6 +3496,49 @@
                     "value": 1
                   }
                 ]
+              },
+              {
+                "description": "mouse_mode exit",
+                "type": "basic",
+                "from": {
+                  "key_code": "escape"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  }
+                ],
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "mouse_mode",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "mode_indicator",
+                      "text": ""
+                    }
+                  },
+                  {
+                    "shell_command": "rm -f /tmp/karabiner-drag-*; /opt/homebrew/bin/cliclick du:."
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_drag",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_capture",
+                      "value": 0
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -3714,7 +3615,7 @@
                     }
                   },
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick du:."
+                    "shell_command": "rm -f /tmp/karabiner-drag-*; /opt/homebrew/bin/cliclick du:."
                   },
                   {
                     "set_variable": {
@@ -3732,34 +3633,6 @@
                     "set_notification_message": {
                       "id": "mode_indicator",
                       "text": "SELECT — hjkl extend · w/b word · 0/$ line · g/G doc · y copy+exit · Esc"
-                    }
-                  }
-                ]
-              },
-              {
-                "description": "select_mode exit",
-                "type": "basic",
-                "from": {
-                  "key_code": "escape"
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "select_mode",
-                    "value": 1
-                  }
-                ],
-                "to": [
-                  {
-                    "set_variable": {
-                      "name": "select_mode",
-                      "value": 0
-                    }
-                  },
-                  {
-                    "set_notification_message": {
-                      "id": "mode_indicator",
-                      "text": ""
                     }
                   }
                 ]
@@ -4021,6 +3894,34 @@
                     "type": "variable_if",
                     "name": "select_mode",
                     "value": 1
+                  }
+                ]
+              },
+              {
+                "description": "select_mode exit",
+                "type": "basic",
+                "from": {
+                  "key_code": "escape"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "select_mode",
+                    "value": 1
+                  }
+                ],
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "select_mode",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "mode_indicator",
+                      "text": ""
+                    }
                   }
                 ]
               }

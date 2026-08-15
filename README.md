@@ -48,11 +48,11 @@ watches the TypeScript files and rebuilds whenever they change.
 
 Two latched modes plus a screenshot sublayer, all in `rules.ts`. Hyper = hold Caps Lock.
 
-**Mouse mode — Hyper+M** (tap again or physical **Esc** to exit; Caps Lock tap does *not* exit)
+**Mouse mode — Hyper+M** (tap again or physical **Esc** to exit; Caps Lock tap does *not* exit; during a Hyper+P capture Esc also cancels the picker)
 
 | Key | Action |
 |---|---|
-| `h` `j` `k` `l` | move pointer (hold for repeat) |
+| `h` `j` `k` `l` | move pointer (hold to keep moving, also while dragging) |
 | hold `f` / `g` | slow / fast movement |
 | `v` | latch left button down (drag start — nothing held) |
 | `b` | release button (drag end); if the drag was started from Hyper+P, also exits mouse mode |
@@ -83,12 +83,12 @@ Place the caret first: F7 caret browsing in Chrome, a mouse-mode click, or norma
 
 Setup (one time):
 
-1. `brew install cliclick` — drives the latched drag (`/opt/homebrew/bin/cliclick`).
+1. `brew install cliclick` — drives the latched drag. `rules.ts` hardcodes `/opt/homebrew/bin/cliclick` (Apple Silicon); on Intel change `CLICLICK` to `/usr/local/bin/cliclick`.
 2. System Settings → Privacy & Security → **Accessibility** *and* **Screen & System Audio Recording**: enable `karabiner_console_user_server`.
-3. Install [Shottr](https://shottr.cc); its area picker accepts the keyboard drag (the native ⌘⇧4 crosshair does not).
+3. Install [Shottr](https://shottr.cc) and enable Settings → Advanced → **URL Schema API**; its area picker accepts the keyboard drag (the native ⌘⇧4 crosshair does not).
 4. Optional: ⌘⇧5 → Options → Save to → Clipboard, so plain ⌘⇧4/⌘⇧3 also skip Finder. Shortcat (⌘⇧Space) for keyboard clicking. Native selection: ⇧/⌥⇧/⌘⇧ + arrows.
 
-Tuning: `SPEEDS` in `rules.ts` (mouse_key magnitude and cliclick px per step). Tests: `npm test`.
+Tuning: `MOUSE_STEP` (free movement), `DRAG_PX` and the loop `sleep` (drag), and the `f`/`g` multipliers in `rules.ts`. Tests: `npm test`.
 
 ## License
 
