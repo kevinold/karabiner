@@ -86,14 +86,14 @@ const rules: KarabinerRules[] = [
     o: {
       1: app("1Password"),
       b: app("Obsidian"),
-      c: app("Cursor"),
+      c: app("Claude"),
       d: app("Todoist"),
       e: app("Zed"),
       f: app("Finder"),
       g: app("Google Chrome"),
       i: app("iMessage"),
-      // Out'l'ook
-      l: app("Outlook"),
+      // Outloo'k'
+      k: app("Outlook"),
       m: app("Gmail"),
       s: app("Slack"),
       t: app("TablePlus"),
