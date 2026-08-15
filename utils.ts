@@ -1,4 +1,4 @@
-import { To, KeyCode, Manipulator, KarabinerRules } from "./types";
+import { To, KeyCode, Manipulator, KarabinerRules, Conditions } from "./types";
 
 /**
  * Custom way to describe a command in a layer
@@ -210,4 +210,103 @@ export function rectangle(name: string): LayerCommand {
  */
 export function app(name: string): LayerCommand {
   return open(`-a '${name}.app'`);
+}
+
+/**
+ * A latched keyboard mode: Hyper + `key` toggles it on/off, Escape exits,
+ * turning one mode on turns every other mode off, and while it is on each
+ * entry in `keys` fires without Hyper. `onExit` events run on every path out
+ * of the mode (toggle-off, Escape, another mode's toggle-on).
+ */
+export interface Mode {
+  key: KeyCode;
+  indicator: string;
+  onExit?: To[];
+  keys: {
+    // shift: true = the key is matched with Shift held (e.g. `$`, `G`).
+    // An array gives one manipulator per entry (use `conditions` to tell them apart).
+    [key_code in KeyCode]?: ModeCommand | ModeCommand[];
+  };
+}
+
+export type ModeCommand = LayerCommand & {
+  shift?: true;
+  conditions?: Conditions[];
+};
+
+// One shared indicator: entering a mode overwrites the text, exiting clears it.
+const MODE_INDICATOR = "mode_indicator";
+const hyperOn = { type: "variable_if" as const, name: "hyper", value: 1 };
+
+export function createModes(modes: {
+  [variable: string]: Mode;
+}): KarabinerRules[] {
+  const names = Object.keys(modes);
+  const setVar = (name: string, value: number): To => ({
+    set_variable: { name, value },
+  });
+  const indicator = (text: string): To => ({
+    set_notification_message: { id: MODE_INDICATOR, text },
+  });
+
+  return names.map((name) => {
+    const mode = modes[name];
+    const on = { type: "variable_if" as const, name, value: 1 };
+    const exit: To[] = [setVar(name, 0), indicator(""), ...(mode.onExit ?? [])];
+    const from = {
+      key_code: mode.key,
+      modifiers: { optional: ["any" as const] },
+    };
+    return {
+      description: `Mode "${name}" (Hyper + ${mode.key})`,
+      manipulators: [
+        {
+          description: `${name} off`,
+          type: "basic",
+          from,
+          conditions: [hyperOn, on],
+          to: exit,
+        },
+        {
+          description: `${name} on`,
+          type: "basic",
+          from,
+          conditions: [hyperOn],
+          to: [
+            setVar(name, 1),
+            ...names
+              .filter((other) => other !== name)
+              .flatMap((other) => [
+                setVar(other, 0),
+                ...(modes[other].onExit ?? []),
+              ]),
+            indicator(mode.indicator),
+          ],
+        },
+        {
+          description: `${name} exit`,
+          type: "basic",
+          from: { key_code: "escape" },
+          conditions: [on],
+          to: exit,
+        },
+        ...(Object.keys(mode.keys) as KeyCode[]).flatMap((key) =>
+          ([] as ModeCommand[])
+            .concat(mode.keys[key]!)
+            .map((entry): Manipulator => {
+              const { shift, conditions = [], ...command } = entry;
+              return {
+                ...command,
+                type: "basic",
+                from: {
+                  key_code: key,
+                  ...(shift ? { modifiers: { mandatory: ["shift"] } } : {}),
+                },
+                conditions: [on, ...conditions],
+              };
+            })
+        ),
+      ],
+    };
+  });
 }

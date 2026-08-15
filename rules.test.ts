@@ -1,0 +1,141 @@
+// Run: npm test  (builds karabiner.json first, then asserts on it and on the DSL)
+import assert from "assert";
+import fs from "fs";
+import { createModes } from "./utils";
+
+// ---------- createModes (U2) ----------
+const modes = createModes({
+  mouse_mode: {
+    key: "m",
+    indicator: "MOUSE",
+    onExit: [{ shell_command: "release" }],
+    keys: {
+      h: { to: [{ mouse_key: { x: -1 } }] },
+      4: { shift: true, to: [{ key_code: "right_arrow" }] },
+    },
+  },
+  select_mode: { key: "x", indicator: "SELECT", keys: {} },
+});
+const [mouse, select] = modes;
+const mm = mouse.manipulators!;
+const cond = (m: any, name: string) =>
+  m.conditions.find((c: any) => c.name === name)?.value;
+const sets = (m: any, name: string) =>
+  m.to.find((t: any) => t.set_variable?.name === name)?.set_variable.value;
+
+// toggle-off before toggle-on, both on key m gated on hyper
+assert.equal(mm[0].from.key_code, "m");
+assert.equal(cond(mm[0], "hyper"), 1);
+assert.equal(cond(mm[0], "mouse_mode"), 1);
+assert.equal(sets(mm[0], "mouse_mode"), 0);
+assert.equal(mm[1].from.key_code, "m");
+assert.equal(cond(mm[1], "hyper"), 1);
+assert.equal(cond(mm[1], "mouse_mode"), undefined);
+assert.equal(sets(mm[1], "mouse_mode"), 1);
+// mutual exclusion: toggle-on zeroes the other mode
+assert.equal(sets(mm[1], "select_mode"), 0);
+assert.equal(sets(select.manipulators![1], "mouse_mode"), 0);
+// escape consumes only (no key_code), gated on mode var
+const esc = mm.find((m: any) => m.from.key_code === "escape")!;
+assert.equal(cond(esc, "mouse_mode"), 1);
+assert.ok(esc.to!.every((t: any) => !t.key_code));
+// onExit appears in toggle-off, escape, and the other mode's toggle-on
+const hasExit = (m: any) =>
+  m.to.some((t: any) => t.shell_command === "release");
+assert.ok(hasExit(mm[0]) && hasExit(esc) && hasExit(select.manipulators![1]));
+assert.ok(!hasExit(mm[1]));
+// per-key: bare key has no from.modifiers; shift flag -> mandatory shift
+const h = mm.find((m: any) => m.from.key_code === "h")!;
+assert.equal(cond(h, "mouse_mode"), 1);
+assert.equal(h.from.modifiers, undefined);
+const dollar = mm.find((m: any) => m.from.key_code === "4")!;
+assert.deepEqual(dollar.from.modifiers, { mandatory: ["shift"] });
+// empty mode still has toggle-off/on + escape
+assert.equal(select.manipulators!.length, 3);
+
+// ---------- generated karabiner.json ----------
+const json = JSON.parse(fs.readFileSync("karabiner.json", "utf8"));
+const rules: any[] = json.profiles[0].complex_modifications.rules;
+const flat: any[] = rules.flatMap((r) => r.manipulators);
+const byDesc = (d: string) => rules.find((r) => r.description === d);
+
+// existing sublayers unchanged (descriptions + manipulator counts snapshot)
+const snapshot: [string, number][] = [
+  ["Hyper Key (⌃⌥⇧⌘)", 3],
+  ["Hyper Key + spacebar", 1],
+  ['Hyper Key sublayer "b"', 6],
+  ['Hyper Key sublayer "o"', 16],
+  ['Hyper Key sublayer "w"', 14],
+  ['Hyper Key sublayer "s"', 13],
+  ['Hyper Key sublayer "v"', 10],
+  ['Hyper Key sublayer "c"', 4],
+  ['Hyper Key sublayer "r"', 11],
+];
+for (const [d, n] of snapshot)
+  assert.equal(byDesc(d)?.manipulators.length, n, d);
+
+// precedence (R20/AE5/AE6): every hyper/sublayer manipulator on a mode key
+// appears before any mode manipulator for that key
+const modeVars = ["mouse_mode", "select_mode"];
+const isMode = (m: any) =>
+  m.conditions?.some((c: any) => modeVars.includes(c.name)) ||
+  m.to?.some((t: any) => modeVars.includes(t.set_variable?.name));
+const modeKeys = new Set(flat.filter(isMode).map((m) => m.from.key_code));
+for (const key of modeKeys) {
+  const idx = flat
+    .map((m, i) => [m, i] as const)
+    .filter(([m]) => m.from.key_code === key);
+  const lastHyper = Math.max(
+    ...idx.filter(([m]) => !isMode(m)).map(([, i]) => i),
+    -1
+  );
+  const firstMode = Math.min(
+    ...idx.filter(([m]) => isMode(m)).map(([, i]) => i)
+  );
+  assert.ok(lastHyper < firstMode, `precedence for key ${key}`);
+}
+assert.ok(modeKeys.size > 0, "modes present in karabiner.json");
+
+// ---------- mouse mode (U3) ----------
+const mouseRule = byDesc('Mode "mouse_mode" (Hyper + m)');
+assert.ok(mouseRule, "mouse mode rule present");
+const mk = (k: string) =>
+  mouseRule.manipulators.filter((m: any) => m.from.key_code === k);
+for (const k of ["h", "j", "k", "l"]) {
+  const ms = mk(k);
+  assert.equal(ms.length, 6, `${k} has 3 speeds x drag 0/1`);
+  for (const m of ms) {
+    const drag = m.conditions.find((c: any) => c.name === "mouse_drag").value;
+    if (drag) assert.match(m.to[0].shell_command, /cliclick dm:/);
+    else assert.ok(m.to[0].mouse_key);
+  }
+}
+const [v] = mk("v"),
+  [b] = mk("b");
+assert.equal(cond(v, "mouse_drag"), 0);
+assert.ok(
+  v.to.some((t: any) => /cliclick dd:\./.test(t.shell_command)) &&
+    sets(v, "mouse_drag") === 1
+);
+assert.equal(cond(b, "mouse_drag"), 1);
+assert.ok(
+  b.to.some((t: any) => /cliclick du:\./.test(t.shell_command)) &&
+    sets(b, "mouse_drag") === 0
+);
+for (const k of ["f", "g"])
+  assert.equal(mk(k)[0].to_after_key_up[0].set_variable.value, 0);
+assert.equal(mk("spacebar")[0].to[0].pointing_button, "button1");
+assert.ok(
+  mk("u")[0].to[0].mouse_key.vertical_wheel < 0 &&
+    mk("n")[0].to[0].mouse_key.vertical_wheel > 0
+);
+// exits release the drag
+for (const m of mouseRule.manipulators.filter((m: any) =>
+  /off|exit/.test(m.description ?? "")
+))
+  assert.ok(
+    m.to.some((t: any) => /cliclick du:\./.test(t.shell_command)),
+    "exit releases drag"
+  );
+
+console.log("rules.test.ts: ok");
