@@ -235,23 +235,27 @@ export type ModeCommand = LayerCommand & {
 };
 
 // One shared indicator: entering a mode overwrites the text, exiting clears it.
-const MODE_INDICATOR = "mode_indicator";
-const hyperOn = { type: "variable_if" as const, name: "hyper", value: 1 };
+export const indicator = (text: string): To => ({
+  set_notification_message: { id: "mode_indicator", text },
+});
+export const setVar = (name: string, value: number): To => ({
+  set_variable: { name, value },
+});
+export const varIf = (name: string, value: number) => ({
+  type: "variable_if" as const,
+  name,
+  value,
+});
+const hyperOn = varIf("hyper", 1);
 
 export function createModes(modes: {
   [variable: string]: Mode;
 }): KarabinerRules[] {
   const names = Object.keys(modes);
-  const setVar = (name: string, value: number): To => ({
-    set_variable: { name, value },
-  });
-  const indicator = (text: string): To => ({
-    set_notification_message: { id: MODE_INDICATOR, text },
-  });
 
   return names.map((name) => {
     const mode = modes[name];
-    const on = { type: "variable_if" as const, name, value: 1 };
+    const on = varIf(name, 1);
     const exit: To[] = [setVar(name, 0), indicator(""), ...(mode.onExit ?? [])];
     const from = {
       key_code: mode.key,

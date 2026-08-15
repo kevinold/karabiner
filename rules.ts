@@ -6,16 +6,14 @@ import {
   app,
   open,
   rectangle,
+  indicator,
+  setVar,
+  varIf,
 } from "./utils";
 
 // ---- Mouse mode (Hyper+M): keyboard pointer control, zero-hold drag via cliclick ----
 const CLICLICK = "/opt/homebrew/bin/cliclick"; // Karabiner's shell has a minimal PATH
 const cli = (cmd: string): To => ({ shell_command: `${CLICLICK} ${cmd}` });
-const varIf = (name: string, value: number) => ({
-  type: "variable_if" as const,
-  name,
-  value,
-});
 // speed 0 = normal, 1 = slow (hold f), 2 = fast (hold g). Tune to taste (plan Q3).
 const SPEEDS = [
   { speed: 0, mouse: 1536, px: 40 },
@@ -53,28 +51,22 @@ const move = (key: keyof typeof DIRS) =>
     ];
   });
 const holdVar = (name: string, value: number) => ({
-  to: [{ set_variable: { name, value } }],
-  to_after_key_up: [{ set_variable: { name, value: 0 } }],
+  to: [setVar(name, value)],
+  to_after_key_up: [setVar(name, 0)],
 });
-const releaseDrag: To[] = [
-  cli("du:."),
-  { set_variable: { name: "mouse_drag", value: 0 } },
-];
+const releaseDrag: To[] = [cli("du:."), setVar("mouse_drag", 0)];
 const MOUSE_HELP =
   "MOUSE — hjkl move · f slow · g fast · v latch drag · b release · space click · u/n scroll · Esc exit";
-const indicator = (text: string): To => ({
-  set_notification_message: { id: "mode_indicator", text },
-});
 // Hyper+P A sets mouse_capture=1 and enters mouse mode; releasing the drag then
 // exits the mode too, so a region capture is: Caps+P A · v · hjkl · b · ⌘V.
 const enterMouseMode: To[] = [
-  { set_variable: { name: "mouse_mode", value: 1 } },
-  { set_variable: { name: "select_mode", value: 0 } },
+  setVar("mouse_mode", 1),
+  setVar("select_mode", 0),
   indicator(MOUSE_HELP),
 ];
 const exitMouseMode: To[] = [
-  { set_variable: { name: "mouse_mode", value: 0 } },
-  { set_variable: { name: "mouse_capture", value: 0 } },
+  setVar("mouse_mode", 0),
+  setVar("mouse_capture", 0),
   indicator(""),
 ];
 
@@ -97,22 +89,8 @@ const rules: KarabinerRules[] = [
             optional: ["any"],
           },
         },
-        to: [
-          {
-            set_variable: {
-              name: "hyper",
-              value: 1,
-            },
-          },
-        ],
-        to_after_key_up: [
-          {
-            set_variable: {
-              name: "hyper",
-              value: 0,
-            },
-          },
-        ],
+        to: [setVar("hyper", 1)],
+        to_after_key_up: [setVar("hyper", 0)],
         to_if_alone: [
           {
             key_code: "escape",
@@ -393,7 +371,7 @@ const rules: KarabinerRules[] = [
         description: "Screenshot: area → clipboard (Shottr, then mouse mode)",
         to: [
           { shell_command: `open "shottr://grab/area?then=copy"` },
-          { set_variable: { name: "mouse_capture", value: 1 } },
+          setVar("mouse_capture", 1),
           ...enterMouseMode,
         ],
       },
@@ -404,7 +382,7 @@ const rules: KarabinerRules[] = [
           "Screenshot: OCR text → clipboard (Shottr, then mouse mode)",
         to: [
           { shell_command: `open "shottr://ocr"` },
-          { set_variable: { name: "mouse_capture", value: 1 } },
+          setVar("mouse_capture", 1),
           ...enterMouseMode,
         ],
       },
@@ -438,10 +416,7 @@ const rules: KarabinerRules[] = [
     mouse_mode: {
       key: "m",
       indicator: MOUSE_HELP,
-      onExit: [
-        ...releaseDrag,
-        { set_variable: { name: "mouse_capture", value: 0 } },
-      ],
+      onExit: [...releaseDrag, setVar("mouse_capture", 0)],
       keys: {
         h: move("h"),
         j: move("j"),
@@ -454,7 +429,7 @@ const rules: KarabinerRules[] = [
           conditions: [varIf("mouse_drag", 0)],
           to: [
             cli("dd:."),
-            { set_variable: { name: "mouse_drag", value: 1 } },
+            setVar("mouse_drag", 1),
             indicator("MOUSE · DRAGGING — hjkl move · b release"),
           ],
         },
@@ -496,7 +471,7 @@ const rules: KarabinerRules[] = [
           description: "Copy selection and exit select mode",
           to: [
             { key_code: "c", modifiers: ["left_command"] },
-            { set_variable: { name: "select_mode", value: 0 } },
+            setVar("select_mode", 0),
             indicator(""),
           ],
         },
