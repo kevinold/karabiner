@@ -138,4 +138,46 @@ for (const m of mouseRule.manipulators.filter((m: any) =>
     "exit releases drag"
   );
 
+// ---------- select mode (U4) ----------
+const selRule = byDesc('Mode "select_mode" (Hyper + x)');
+assert.ok(selRule, "select mode rule present");
+const sk = (k: string, shift = false) =>
+  selRule.manipulators.find(
+    (m: any) =>
+      m.from.key_code === k &&
+      !!m.from.modifiers?.mandatory?.includes("shift") === shift
+  );
+const expectSel = (
+  k: string,
+  shift: boolean,
+  key: string,
+  ...mods: string[]
+) => {
+  const t = sk(k, shift).to[0];
+  assert.equal(t.key_code, key, `${k} -> ${key}`);
+  assert.deepEqual(
+    [...t.modifiers].sort(),
+    [...mods, "left_shift"].sort(),
+    `${k} mods`
+  );
+};
+expectSel("h", false, "left_arrow");
+expectSel("l", false, "right_arrow");
+expectSel("j", false, "down_arrow");
+expectSel("k", false, "up_arrow");
+expectSel("w", false, "right_arrow", "left_option");
+expectSel("b", false, "left_arrow", "left_option");
+expectSel("0", false, "left_arrow", "left_command");
+expectSel("4", true, "right_arrow", "left_command");
+expectSel("g", false, "up_arrow", "left_command");
+expectSel("g", true, "down_arrow", "left_command");
+const y = sk("y", false);
+assert.equal(y.to[0].key_code, "c");
+assert.deepEqual(y.to[0].modifiers, ["left_command"]);
+assert.equal(sets(y, "select_mode"), 0);
+// capture flow: b with mouse_capture=1 exits mouse mode
+const bCapture = mk("b").find((m: any) => cond(m, "mouse_capture") === 1);
+assert.equal(sets(bCapture, "mouse_mode"), 0);
+assert.equal(sets(bCapture, "mouse_capture"), 0);
+
 console.log("rules.test.ts: ok");

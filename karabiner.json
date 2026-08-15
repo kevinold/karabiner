@@ -2347,6 +2347,12 @@
                       "name": "mouse_drag",
                       "value": 0
                     }
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_capture",
+                      "value": 0
+                    }
                   }
                 ]
               },
@@ -2373,6 +2379,12 @@
                     "set_variable": {
                       "name": "mouse_mode",
                       "value": 1
+                    }
+                  },
+                  {
+                    "set_variable": {
+                      "name": "select_mode",
+                      "value": 0
                     }
                   },
                   {
@@ -2417,6 +2429,12 @@
                       "name": "mouse_drag",
                       "value": 0
                     }
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_capture",
+                      "value": 0
+                    }
                   }
                 ]
               },
@@ -2453,7 +2471,7 @@
               {
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:-24,+0"
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:-40,+0"
                   }
                 ],
                 "type": "basic",
@@ -2511,7 +2529,7 @@
               {
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:-4,+0"
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:-5,+0"
                   }
                 ],
                 "type": "basic",
@@ -2569,7 +2587,7 @@
               {
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:-96,+0"
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:-200,+0"
                   }
                 ],
                 "type": "basic",
@@ -2627,7 +2645,7 @@
               {
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,+24"
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,+40"
                   }
                 ],
                 "type": "basic",
@@ -2685,7 +2703,7 @@
               {
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,+4"
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,+5"
                   }
                 ],
                 "type": "basic",
@@ -2743,7 +2761,7 @@
               {
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,+96"
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,+200"
                   }
                 ],
                 "type": "basic",
@@ -2801,7 +2819,7 @@
               {
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,-24"
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,-40"
                   }
                 ],
                 "type": "basic",
@@ -2859,7 +2877,7 @@
               {
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,-4"
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,-5"
                   }
                 ],
                 "type": "basic",
@@ -2917,7 +2935,7 @@
               {
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,-96"
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+0,-200"
                   }
                 ],
                 "type": "basic",
@@ -2975,7 +2993,7 @@
               {
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+24,+0"
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+40,+0"
                   }
                 ],
                 "type": "basic",
@@ -3033,7 +3051,7 @@
               {
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+4,+0"
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+5,+0"
                   }
                 ],
                 "type": "basic",
@@ -3091,7 +3109,7 @@
               {
                 "to": [
                   {
-                    "shell_command": "/opt/homebrew/bin/cliclick dm:+96,+0"
+                    "shell_command": "/opt/homebrew/bin/cliclick dm:+200,+0"
                   }
                 ],
                 "type": "basic",
@@ -3211,6 +3229,59 @@
                 ]
               },
               {
+                "description": "Release left button and finish capture",
+                "to": [
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick du:."
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_drag",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_mode",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_capture",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "mode_indicator",
+                      "text": ""
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "b"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_mode",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_drag",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "mouse_capture",
+                    "value": 1
+                  }
+                ]
+              },
+              {
                 "description": "Release left button (drag end)",
                 "to": [
                   {
@@ -3300,6 +3371,391 @@
                   {
                     "type": "variable_if",
                     "name": "mouse_mode",
+                    "value": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "Mode \"select_mode\" (Hyper + x)",
+            "manipulators": [
+              {
+                "description": "select_mode off",
+                "type": "basic",
+                "from": {
+                  "key_code": "x",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "hyper",
+                    "value": 1
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "select_mode",
+                    "value": 1
+                  }
+                ],
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "select_mode",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "mode_indicator",
+                      "text": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "description": "select_mode on",
+                "type": "basic",
+                "from": {
+                  "key_code": "x",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "hyper",
+                    "value": 1
+                  }
+                ],
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "select_mode",
+                      "value": 1
+                    }
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_mode",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "shell_command": "/opt/homebrew/bin/cliclick du:."
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_drag",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_variable": {
+                      "name": "mouse_capture",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "mode_indicator",
+                      "text": "SELECT — hjkl extend · w/b word · 0/$ line · g/G doc · y copy+exit · Esc"
+                    }
+                  }
+                ]
+              },
+              {
+                "description": "select_mode exit",
+                "type": "basic",
+                "from": {
+                  "key_code": "escape"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "select_mode",
+                    "value": 1
+                  }
+                ],
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "select_mode",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "mode_indicator",
+                      "text": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "key_code": "left_arrow",
+                    "modifiers": [
+                      "left_command",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "0"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "select_mode",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "key_code": "right_arrow",
+                    "modifiers": [
+                      "left_command",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "4",
+                  "modifiers": {
+                    "mandatory": [
+                      "shift"
+                    ]
+                  }
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "select_mode",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "key_code": "left_arrow",
+                    "modifiers": [
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "h"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "select_mode",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "key_code": "right_arrow",
+                    "modifiers": [
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "l"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "select_mode",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "key_code": "down_arrow",
+                    "modifiers": [
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "j"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "select_mode",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "key_code": "up_arrow",
+                    "modifiers": [
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "k"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "select_mode",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "key_code": "right_arrow",
+                    "modifiers": [
+                      "left_option",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "w"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "select_mode",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "key_code": "left_arrow",
+                    "modifiers": [
+                      "left_option",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "b"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "select_mode",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "key_code": "down_arrow",
+                    "modifiers": [
+                      "left_command",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "g",
+                  "modifiers": {
+                    "mandatory": [
+                      "shift"
+                    ]
+                  }
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "select_mode",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "key_code": "up_arrow",
+                    "modifiers": [
+                      "left_command",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "g"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "select_mode",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "description": "Copy selection and exit select mode",
+                "to": [
+                  {
+                    "key_code": "c",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  },
+                  {
+                    "set_variable": {
+                      "name": "select_mode",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "mode_indicator",
+                      "text": ""
+                    }
+                  }
+                ],
+                "type": "basic",
+                "from": {
+                  "key_code": "y"
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "select_mode",
                     "value": 1
                   }
                 ]

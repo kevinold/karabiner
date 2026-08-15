@@ -1,5 +1,5 @@
 import fs from "fs";
-import { KarabinerRules, To } from "./types";
+import { KarabinerRules, KeyCode, ModifiersKeys, To } from "./types";
 import {
   createHyperSubLayers,
   createModes,
@@ -18,9 +18,9 @@ const varIf = (name: string, value: number) => ({
 });
 // speed 0 = normal, 1 = slow (hold f), 2 = fast (hold g). Tune to taste (plan Q3).
 const SPEEDS = [
-  { speed: 0, mouse: 1536, px: 24 },
-  { speed: 1, mouse: 384, px: 4 },
-  { speed: 2, mouse: 3840, px: 96 },
+  { speed: 0, mouse: 1536, px: 40 },
+  { speed: 1, mouse: 384, px: 5 },
+  { speed: 2, mouse: 3840, px: 200 },
 ];
 const DIRS: Record<"h" | "j" | "k" | "l", [number, number]> = {
   h: [-1, 0],
@@ -60,6 +60,29 @@ const releaseDrag: To[] = [
   cli("du:."),
   { set_variable: { name: "mouse_drag", value: 0 } },
 ];
+const MOUSE_HELP =
+  "MOUSE — hjkl move · f slow · g fast · v latch drag · b release · space click · u/n scroll · Esc exit";
+const indicator = (text: string): To => ({
+  set_notification_message: { id: "mode_indicator", text },
+});
+// Hyper+P A sets mouse_capture=1 and enters mouse mode; releasing the drag then
+// exits the mode too, so a region capture is: Caps+P A · v · hjkl · b · ⌘V.
+const enterMouseMode: To[] = [
+  { set_variable: { name: "mouse_mode", value: 1 } },
+  { set_variable: { name: "select_mode", value: 0 } },
+  indicator(MOUSE_HELP),
+];
+const exitMouseMode: To[] = [
+  { set_variable: { name: "mouse_mode", value: 0 } },
+  { set_variable: { name: "mouse_capture", value: 0 } },
+  indicator(""),
+];
+
+// ---- Select mode (Hyper+X): vim-visual selection without holding Shift ----
+const sel = (key_code: KeyCode, ...modifiers: ModifiersKeys[]): To => ({
+  key_code,
+  modifiers: [...modifiers, "left_shift"],
+});
 
 const rules: KarabinerRules[] = [
   // Define the Hyper key itself
@@ -390,9 +413,11 @@ const rules: KarabinerRules[] = [
   ...createModes({
     mouse_mode: {
       key: "m",
-      indicator:
-        "MOUSE — hjkl move · f slow · g fast · v latch drag · b release · space click · u/n scroll · Esc exit",
-      onExit: releaseDrag,
+      indicator: MOUSE_HELP,
+      onExit: [
+        ...releaseDrag,
+        { set_variable: { name: "mouse_capture", value: 0 } },
+      ],
       keys: {
         h: move("h"),
         j: move("j"),
@@ -406,30 +431,51 @@ const rules: KarabinerRules[] = [
           to: [
             cli("dd:."),
             { set_variable: { name: "mouse_drag", value: 1 } },
-            {
-              set_notification_message: {
-                id: "mode_indicator",
-                text: "MOUSE · DRAGGING — hjkl move · b release",
-              },
-            },
+            indicator("MOUSE · DRAGGING — hjkl move · b release"),
           ],
         },
-        b: {
-          description: "Release left button (drag end)",
-          conditions: [varIf("mouse_drag", 1)],
-          to: [
-            ...releaseDrag,
-            {
-              set_notification_message: {
-                id: "mode_indicator",
-                text: "MOUSE — hjkl move · f slow · g fast · v latch drag · b release · space click · u/n scroll · Esc exit",
-              },
-            },
-          ],
-        },
+        b: [
+          {
+            description: "Release left button and finish capture",
+            conditions: [varIf("mouse_drag", 1), varIf("mouse_capture", 1)],
+            to: [...releaseDrag, ...exitMouseMode],
+          },
+          {
+            description: "Release left button (drag end)",
+            conditions: [varIf("mouse_drag", 1)],
+            to: [...releaseDrag, indicator(MOUSE_HELP)],
+          },
+        ],
         spacebar: { to: [{ pointing_button: "button1" }] },
         u: { to: [{ mouse_key: { vertical_wheel: -32 } }] },
         n: { to: [{ mouse_key: { vertical_wheel: 32 } }] },
+      },
+    },
+    select_mode: {
+      key: "x",
+      indicator:
+        "SELECT — hjkl extend · w/b word · 0/$ line · g/G doc · y copy+exit · Esc",
+      keys: {
+        h: { to: [sel("left_arrow")] },
+        l: { to: [sel("right_arrow")] },
+        j: { to: [sel("down_arrow")] },
+        k: { to: [sel("up_arrow")] },
+        w: { to: [sel("right_arrow", "left_option")] },
+        b: { to: [sel("left_arrow", "left_option")] },
+        0: { to: [sel("left_arrow", "left_command")] },
+        4: { shift: true, to: [sel("right_arrow", "left_command")] }, // $
+        g: [
+          { shift: true, to: [sel("down_arrow", "left_command")] }, // G
+          { to: [sel("up_arrow", "left_command")] },
+        ],
+        y: {
+          description: "Copy selection and exit select mode",
+          to: [
+            { key_code: "c", modifiers: ["left_command"] },
+            { set_variable: { name: "select_mode", value: 0 } },
+            indicator(""),
+          ],
+        },
       },
     },
   }),
